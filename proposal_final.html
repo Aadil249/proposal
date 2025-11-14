@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+<title>For You, Hurriya ❤️</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        background: #0a0a1a;
+        font-family: 'Poppins', sans-serif;
+        color: white;
+        text-align: center;
+        overflow: hidden;
+    }
+
+    canvas {
+        position: fixed;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        z-index: 0;
+    }
+
+    #mainPage {
+        position: absolute;
+        top: 50%; left: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 5;
+        width: 90%;
+        max-width: 600px;
+        animation: fadeIn 2s ease;
+    }
+
+    h1 {
+        font-size: 2.4rem; 
+        margin-bottom: 15px;
+        text-shadow: 0 0 15px rgba(255,255,255,0.8);
+    }
+
+    p {
+        font-size: 1rem;
+        max-width: 600px;
+        margin: auto;
+        margin-bottom: 20px;
+        line-height: 1.7;
+        padding: 0 10px;
+    }
+
+    button {
+        padding: 12px 25px;
+        font-size: 1.2rem;
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+        margin: 8px;
+        background: white;
+        color: #0a0a1a;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        transform: scale(1.1);
+    }
+
+    #secondPage {
+        display: none;
+        position: fixed;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        background: linear-gradient(#1a0e2d, #12061f, #0a0313);
+        color: white;
+        padding: 20px;
+        text-align: center;
+        z-index: 20;
+        animation: fadeIn 2s ease forwards;
+    }
+
+    #typeWriter1, #typeWriter2 {
+        font-size: 1.3rem;
+        max-width: 650px;
+        margin: 20px auto;
+        line-height: 1.7;
+        min-height: 120px;
+    }
+
+    #flower {
+        width: 180px;
+        margin-top: 30px;
+        opacity: 0;
+        transition: 2s;
+    }
+
+    #ending {
+        font-size: 1.4rem;
+        margin-top: 30px;
+        opacity: 0;
+        transition: 2s;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+
+    @media (max-width: 480px) {
+        h1 { font-size: 1.9rem; }
+        p { font-size: 0.95rem; }
+        button { font-size: 1rem; padding: 10px 18px; }
+        #typeWriter1, #typeWriter2 { font-size: 1.1rem; }
+    }
+
+    .heart {
+        position: fixed;
+        font-size: 20px;
+        color: pink;
+        animation: floatUp 4s linear infinite;
+    }
+
+    @keyframes floatUp {
+        0% { transform: translateY(0) scale(1); opacity: 1; }
+        100% { transform: translateY(-200px) scale(1.5); opacity: 0; }
+    }
+</style>
+</head>
+<body>
+
+<canvas id="stars"></canvas>
+
+<div id="mainPage">
+    <h1>Hurriya, I Have Something to Say… ❤️</h1>
+    <p>
+        From the moment you entered my life, everything felt warmer, softer, and more beautiful.
+        You have a way of making even ordinary moments feel special.
+        So today, I want to ask you something straight from my heart.
+    </p>
+    <button id="yesBtn">Yes ❤️</button>
+    <button id="noBtn">No 😭</button>
+</div>
+
+<!-- SECOND PAGE -->
+<div id="secondPage">
+    <h1>I Love You, Hurriya ❤️</h1>
+
+    <p id="typeWriter1"></p>
+    <img id="flower" src="https://i.imgur.com/2DhFJQp.png" alt="flower">
+
+    <p id="typeWriter2"></p>
+
+    <div id="ending">Thanks for everything, Hurriya ❤️</div>
+</div>
+
+<!-- AUDIO -->
+<audio id="romanticMusic" loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_5cf72e23f3.mp3?filename=romantic-sentimental-112199.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="yippeeSound">
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/04/audio_2bec0c361a.mp3?filename=kids-yeah-110941.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// Resize canvas
+const canvas = document.getElementById('stars');
+const c = canvas.getContext('2d');
+
+function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+
+// Stars
+let stars = [];
+for (let i = 0; i < 200; i++) {
+    stars.push({ 
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 2 
+    });
+}
+
+function animateStars() {
+    c.clearRect(0, 0, canvas.width, canvas.height);
+    c.fillStyle = 'white';
+
+    stars.forEach(s => {
+        c.beginPath();
+        c.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        c.fill();
+    });
+
+    requestAnimationFrame(animateStars);
+}
+animateStars();
+
+// Floating hearts
+function makeHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.bottom = "0px";
+    heart.style.fontSize = (20 + Math.random() * 20) + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 4000);
+}
+setInterval(makeHeart, 500);
+
+// NO BUTTON CRAZY
+const noBtn = document.getElementById('noBtn');
+
+function chaos() {
+    noBtn.style.position = "absolute";
+    noBtn.style.left = Math.random() * 90 + "%";
+    noBtn.style.top = Math.random() * 90 + "%";
+    noBtn.style.transform = `rotate(${Math.random()*360}deg) scale(${0.5 + Math.random()})`;
+
+    document.body.style.transform = "translateX(10px)";
+    setTimeout(() => document.body.style.transform = "translateX(0)", 100);
+}
+
+["mouseover", "touchstart", "click"].forEach(evt => {
+    noBtn.addEventListener(evt, chaos);
+});
+
+// Confetti
+function throwConfetti() {
+    confetti({
+        particleCount: 200,
+        spread: 120,
+        origin: { y: 0.6 }
+    });
+}
+
+// TYPEWRITER
+function typeWriterEffect(element, text, speed = 50) {
+    let i = 0;
+    return new Promise(resolve => {
+        function type() {
+            if (i < text.length) {
+                element.innerHTML += text.charAt(i);
+                i++;
+                setTimeout(type, speed);
+            } else resolve();
+        }
+        type();
+    });
+}
+
+// YES LOGIC
+document.getElementById("yesBtn").onclick = async () => {
+    document.getElementById("secondPage").style.display = "block";
+
+    // sounds
+    const music = document.getElementById("romanticMusic");
+    const yippee = document.getElementById("yippeeSound");
+
+    yippee.volume = 1.0;
+    music.volume = 0.5;
+
+    yippee.play();
+    music.play();
+
+    throwConfetti();
+
+    const t1 = document.getElementById("typeWriter1");
+    const t2 = document.getElementById("typeWriter2");
+    const flower = document.getElementById("flower");
+    const ending = document.getElementById("ending");
+
+    const text1 = "You make my world softer, calmer, and more beautiful just by being in it. I never knew someone’s presence could feel like home, but with you… it does.";
+    const text2 = "I choose you. In every universe, in every lifetime, in every version of me — my heart still finds its way back to you.";
+
+    await typeWriterEffect(t1, text1);
+
+    // Wait 5 seconds
+    await new Promise(res => setTimeout(res, 5000));
+
+    // Fade out first message
+    t1.style.opacity = 0;
+    await new Promise(res => setTimeout(res, 2000));
+
+    // Flower bloom
+    flower.style.opacity = 1;
+    flower.style.transform = "scale(1.2)";
+    await new Promise(res => setTimeout(res, 3000));
+
+    // Show second message
+    await typeWriterEffect(t2, text2);
+
+    // Ending message
+    ending.style.opacity = 1;
+    ending.style.transform = "scale(1.1)";
+};
+
+// CONFETTI LIBRARY
+var confetti=function(){var t={particleCount:50,angle:90,spread:45,origin:{x:0.5,y:0.5}},e=function(){return Math.random()},n=function(n){n=n||{};var o=document.createElement("canvas");o.style.position="fixed",o.style.top="0px",o.style.left="0px",o.style.pointerEvents="none",o.style.width="100%",o.style.height="100%",o.width=window.innerWidth,o.height=window.innerHeight,document.body.appendChild(o);var r=o.getContext("2d"),i=[],a=n.particleCount||t.particleCount,c=n.angle||t.angle,l=n.spread||t.spread,u=n.origin||t.origin;for(let t=0;t<a;t++){i.push({x:o.width*u.x,y:o.height*u.y,angle:(c-l/2)+e()*l,velocity:Math.random()*8+4,size:Math.random()*8+4,color:"hsl("+360*e()+",100%,50%)"})}var f=function t(){r.clearRect(0,0,o.width,o.height),i.forEach(function(t){t.x+=Math.cos(t.angle*Math.PI/180)*t.velocity,t.y+=Math.sin(t.angle*Math.PI/180)*t.velocity,t.velocity*=0.98,r.fillStyle=t.color,r.fillRect(t.x,t.y,t.size,t.size)}),i=i.filter(t=>t.y<o.height&&t.x<o.width&&t.x>0),i.length?requestAnimationFrame(t):document.body.removeChild(o)};f()}; 
+</script>
+
+</body>
+</html>
